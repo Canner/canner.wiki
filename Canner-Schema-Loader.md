@@ -41,7 +41,7 @@ return <CMS
 
 ### implement
 
-- CannerTypes and ComponentMap
+#### CannerTypes and ComponentMap
 
 在 CannerTypes 應該會有一個 default componentMap 例如:
 ```js
@@ -86,7 +86,7 @@ CannerTypes.string().ui('input1')
 
 ```
 
-- choose component
+#### choose component
 
 `componentTree` 要能夠包含 component name 的資訊，在 canner-schema-loader 就可以將 component name 替換成 [requre.ensure()](https://github.com/airbnb/babel-plugin-dynamic-import-webpack/blob/master/src/index.js) 放置在 loader 之中。
 ```js
@@ -101,7 +101,7 @@ CannerTypes.string().ui('input1')
 ```
 
 
-- dynamic import
+#### dynamic import
 
 `Generator` 可以從 componentTree 取得每個 component 的 loader 並在 prerender 階段作為 [react-roadable](https://github.com/jamiebuilds/react-loadable) component 的 property `loader`.
 

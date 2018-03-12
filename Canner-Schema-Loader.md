@@ -36,10 +36,31 @@ return <CMS
 ## How does it work?
 
 ### 需求
-- support dynamic import, to let bundle smaller
 - developers can choose their components
+- support dynamic import, to let bundle smaller
 
 ### implement
-- dynamic import
-`Generator` 可以從 componentTree 取得每個 component 的 loader 並在 prerender 階段作為 react-roadable component 的 loader 放到，就可以在 render
+
+- choose component
+`componentTree` 要能夠包含 component name 的資訊，在 canner-schema-loader 就可以將 component name 替換成 [requre.ensure()](https://github.com/airbnb/babel-plugin-dynamic-import-webpack/blob/master/src/index.js) 放置在 loader 之中。
+```js
+// the node of componentTree
+{
+  componentName: '@canner/antd-string-component-input'
+}
+// change to 
+{
+  loader: require.ensure()...
+}
 ```
+
+
+- dynamic import
+`Generator` 可以從 componentTree 取得每個 component 的 loader 並在 prerender 階段作為 react-roadable component 的 loader property.
+```js
+// the node of componentTree
+{
+  loader: require.ensure([])...
+}
+```
+

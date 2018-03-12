@@ -41,7 +41,53 @@ return <CMS
 
 ### implement
 
+- CannerTypes and ComponentMap
+
+在 CannerTypes 應該會有一個 default componentMap 例如:
+```js
+{
+  [type: string]: {
+    [ui: string]: string 
+  }
+}
+```
+
+使用 CannerTypes methods 時，如果能在 componentMap 裡面找到對應的值，就會將 componentName 設為該值，若沒有，則直接將 ui 設定為該值，例如：
+``` js
+/** componentMap */
+{
+  string: {
+    input: '@canner/antd-string-component-input'
+  }
+}
+
+/** canner.schema */
+
+
+CannerTypes.string().ui('input')
+// {
+//   type: 'string',
+//   ui: 'input',
+//   componentName: '@canner/antd-string-component-input'
+// }
+CannerTypes.string().ui('my-own-string-component')
+// {
+//   type: 'string',
+//   ui: 'my-own-string-component',
+//   componentName: 'my-own-string-component'
+// }
+CannerTypes.defineUI('string.input1', 'other-string-component');
+CannerTypes.string().ui('input1')
+// {
+//   type: 'string',
+//   ui: 'input1',
+//   componentName: 'other-string-component'
+// }
+
+```
+
 - choose component
+
 `componentTree` 要能夠包含 component name 的資訊，在 canner-schema-loader 就可以將 component name 替換成 [requre.ensure()](https://github.com/airbnb/babel-plugin-dynamic-import-webpack/blob/master/src/index.js) 放置在 loader 之中。
 ```js
 // the node of componentTree
@@ -56,11 +102,37 @@ return <CMS
 
 
 - dynamic import
-`Generator` 可以從 componentTree 取得每個 component 的 loader 並在 prerender 階段作為 react-roadable component 的 loader property.
+
+`Generator` 可以從 componentTree 取得每個 component 的 loader 並在 prerender 階段作為 [react-roadable](https://github.com/jamiebuilds/react-loadable) component 的 property `loader`.
+
 ```js
 // the node of componentTree
 {
   loader: require.ensure([])...
 }
 ```
+```js
+// prerender in generator
+{
+  component: Loadable({
+    loader: () => node.loader, // pass loader
+    loading: LoadingComponnet,
+  });
+}
+```
 
+## 原本流程的整合
+
+使用者利用 cli 將 componenTree 上傳到 db
+restfulQa page  直接拿取這個 componentTree 去 render
+
+### 限制以及問題
+1. 沒辦法使用 defineUI，因為webpack 早就打包完成了 ，而且我們需要將所有 plugin 都用一個 componentMap 包裹，
+```js
+{
+  string: {
+    input: Loadable({…})
+  }
+}
+```
+2. 是否 ui 會用在更多地方？

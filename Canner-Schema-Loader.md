@@ -1,8 +1,8 @@
 ## Why do we need canner-schema-loader
 
-`CannerCMS` 這個 component 是由 `Provider` 以及 `Generator` 兩個 component 所組合而成， `Provider` 負責處理資料的一切，包括儲存、快取、優化、發布、抓取資料等等，而 `Generator` 則負責渲染整個 CMS 的 UI，並利用 HOC 包裹著 CMS 中的 component，提供一些 method 以及 variable。
+`CannerCMS` 這個 component 是由 `Provider` 以及 `Generator` 兩個 component 所組合而成， `Provider` 負責處理資料的一切，包括儲存、快取、優化、發布、抓取資料等等，而 `Generator` 則負責渲染整個 CMS 的 UI。
 
-在 `Provider` 中需要 `jsonSchema` 去做資料處理，在 `Generator` 中需要 `componentTree` 去渲染畫面，但 jsonSchema 以及 componentTree 都是由 `CannerTypes` 語法去產生, 為了簡化開發流程以及避免在執行階段做過多的運算，我們將這些步驟在 webpack 打包過程中做完。參考以下例子:
+在 `Provider` 中需要 `jsonSchema` 去做資料處理，在 `Generator` 中需要 `componentTree` 去渲染畫面，但 jsonSchema 以及 componentTree 都是由 `CannerTypes` 語法去產生, 為了**簡化開發流程**以及**避免在執行階段做過多的運算**，我們將這些步驟在 webpack 打包過程中做完。參考以下例子:
 
 ```js
 // webpack.config.js
@@ -43,7 +43,7 @@ return <CMS
 
 #### CannerTypes and ComponentMap
 
-在 CannerTypes 應該會有一個 default componentMap 例如:
+在 CannerTypes 中應該會有一個 default componentMap 例如:
 ```js
 {
   [type: string]: {
@@ -52,7 +52,7 @@ return <CMS
 }
 ```
 
-使用 CannerTypes methods 時，如果能在 componentMap 裡面找到對應的值，就會將 componentName 設為該值，若沒有，則直接將 ui 設定為該值，例如：
+使用 CannerTypes method `toJSON()`時，如果能在 componentMap 利用 `type` 以及 `ui` 裡面找到對應的值，就會將 componentName 設為該值，若沒有，則直接將 ui 設定為該值，例如：
 ``` js
 /** componentMap */
 {
@@ -62,7 +62,6 @@ return <CMS
 }
 
 /** canner.schema */
-
 
 CannerTypes.string().ui('input')
 // {
@@ -127,7 +126,7 @@ CannerTypes.string().ui('input1')
 restfulQa page  直接拿取這個 componentTree 去 render
 
 ### 限制以及問題
-1. 沒辦法使用 defineUI，因為webpack 早就打包完成了 ，而且我們需要將所有 plugin 都用一個 componentMap 包裹，
+1. 沒辦法使用 defineUI，因為 webpack 早就打包完成了 ，而且我們需要將所有 plugin 都用一個 componentMap 包裹，
 ```js
 {
   string: {
@@ -136,3 +135,6 @@ restfulQa page  直接拿取這個 componentTree 去 render
 }
 ```
 2. 是否 ui 會用在更多地方？
+- 在 visitors hocs 會利用 ui 判斷是否需要多加 miniApp 以及 是否使用 query [link](https://github.com/Canner/react-cms-core/blob/master/src/visitors/hocs.js#L26)
+- routeMiniApp 判斷 [link](https://github.com/Canner/react-cms-core/blob/master/src/hocs/routeMiniApp.js#L223)
+- qa-compiler pareser [link] (https://github.com/Canner/qa-compiler/blob/master/src/parser.js#L41)

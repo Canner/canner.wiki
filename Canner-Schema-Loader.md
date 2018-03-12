@@ -33,3 +33,13 @@ return <CMS
   schema={{jsonSchema, componentTree}}
 />
 
+## How does it work?
+
+### 需求
+- support dynamic import, to let bundle smaller
+- developers can choose their components
+
+### implement
+- dynamic import
+`Generator` 可以從 componentTree 取得每個 component 的 loader 並在 prerender 階段作為 react-roadable component 的 loader 放到，就可以在 render
+```

@@ -9,7 +9,7 @@
 
 loaders: [{
   test: 'canner.schema.js',
-  loader: '@canner/canner.schema.js
+  loader: '@canner/canner.schema.js'
 }]
 ```
 **canner.schema.js**

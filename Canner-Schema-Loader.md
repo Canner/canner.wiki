@@ -32,7 +32,7 @@ return <CMS
   {...OtherProps}
   schema={{jsonSchema, componentTree}}
 />
-
+```
 ## How does it work?
 
 ### 需求

@@ -16,7 +16,7 @@ loaders: [{
 ```js
 module.exports = {
   info: CannerTypes.object({
-    name: CannerTypes.string().title('Name)
+    name: CannerTypes.string().title('Name')
   }).title('Info')
 }
 ```

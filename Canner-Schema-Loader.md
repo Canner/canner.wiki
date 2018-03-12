@@ -137,4 +137,4 @@ restfulQa page  直接拿取這個 componentTree 去 render
 2. 是否 ui 會用在更多地方？
 - 在 visitors hocs 會利用 ui 判斷是否需要多加 miniApp 以及 是否使用 query [link](https://github.com/Canner/react-cms-core/blob/master/src/visitors/hocs.js#L26)
 - routeMiniApp 判斷 [link](https://github.com/Canner/react-cms-core/blob/master/src/hocs/routeMiniApp.js#L223)
-- qa-compiler pareser [link] (https://github.com/Canner/qa-compiler/blob/master/src/parser.js#L41)
+- qa-compiler pareser [link](https://github.com/Canner/qa-compiler/blob/master/src/parser.js#L41)

@@ -22,3 +22,10 @@
                                 └─────────────────────┘                 └─────────────────┘ 
                                    (webpack loader)                      (react component)  
 
+
+## Canner Schema Loader
+
+Canner Schema Loader 負責解析 `canner.schema.js` 並輸出成兩個 js object: `jsonSchmea` 以及 `componentTree` 作為 Canner CMS 的 properties
+
+詳細資訊：[Canner schema loader](./)
+

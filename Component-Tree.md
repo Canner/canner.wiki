@@ -12,6 +12,7 @@ ComponentTree 是由一堆 CannerNode 所組成，每個 Node 皆有一個 react
   name: string,
   nodeType: string, // eg: 'plugins.string.input', 'containers.block' 
   pattern?: string, // eg: 'array', 'array.input'(a input in an array)
-  component: React$Component
+  component: React$Component,
+  hocs: Array<string>
 }
 ```

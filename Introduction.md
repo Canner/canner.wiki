@@ -1,4 +1,3 @@
-## workflow
 我們可以將整個 Canner CMS 的 workflow 大致上拆解成兩個步驟
 1. 將 `canner.schema.js` compile 成 `jsonSchema` 和 `componentTree`。
 2. 利用 `canner-cms` 渲染 CMS

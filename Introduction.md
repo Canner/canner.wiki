@@ -2,7 +2,7 @@
 1. 將 canner.schema.js compile 成 `jsonSchema` 和 `componentTree`。
 2. 利用 canner-cms 的 react-component 渲染 CMS
 
-                                      containers                                       
+                                                                             containers
                                       components                             endpoints   
                                        visitors                                hocs         
                                            │                                     │          

@@ -93,11 +93,20 @@ url: `backUrl=/`
 
 ## Generator
 
-利用 `componenetTree` 渲染 CMS view。
+利用 `componenetTree` 渲染 CMS view，可分為 `prerender` 以及 `render` 兩個階段。
 
 ### prerender
 
-在 render 之前，generator 會先進行 `prerender`，走訪所有在 componentTree 裡的 node，並按照 node 的資訊，增加需要的 HOC 在 component 上。
+在 render 之前，generator 會先進行 `prerender`，走訪所有在 componentTree 裡的 node，並按照 node 的資訊，增加需要的 HOC 在 component 上。這些 HOC 影響著整個 CMS 的運作，也會提供給 component 需要的 `props` 像是 `onChange` 或是 `value` 等等，目前共有以下幾種，詳細請看 [HOCs](HOCs)
+
+- connectId
+- routeMiniApp
+- withQuery
+- withRoute
+- miniApp
+- relation
+- withRequest
+- withTitleAndDescription
 
 ### render
 

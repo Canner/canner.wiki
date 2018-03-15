@@ -24,7 +24,7 @@ Canner Schema Loader 是一個 webpack loader 由 `qa-compiler` 以及 `canner-t
 
 
 
-## [Canner CMS](Canner-CMS)
+## [Canner CMS](CannerCMS)
 
 Canner CMS 是一個 react component 由 `Provider` 以及 `Generator` 所組成, 負責渲染出相對應的 CMS
 

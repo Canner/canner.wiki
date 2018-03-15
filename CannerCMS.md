@@ -86,3 +86,42 @@ the url you want to redirect after deploy actions.
 
 url: `backUrl=/`
 
+
+## Provider
+
+> WIP, restfulQa
+
+## Generator
+
+利用 `componenetTree` 渲染 CMS view。
+
+### prerender
+
+在 render 之前，generator 會先進行 `prerender`，走訪所有在 componentTree 裡的 node，並按照 node 的資訊，增加需要的 HOC 在 component 上。
+
+### render
+
+render 時， generator 會提供 4 個 method 給 component
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Types</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <th>transformData</th>
+    <th><code>any => Immutaleble</code></th>
+    <th>turn data to immutable</th>
+  </tr>
+  <tr>
+    <th>createEmptyData</th>
+    <th><code>cannerSchema => any</code></th>
+    <th>this function will return an default data of the input schema</th>
+  </tr>
+  <tr>
+    <th>renderChildren</th>
+    <th><code>({id, routes, ...otherProps}) => React$Node</code></th>
+    <th>for object, array plugins, they can use this method to render their children without knowing anything of their children</th>
+  </tr>
+</table>

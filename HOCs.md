@@ -11,7 +11,7 @@
 - withRequest
 - withTitleAndDescription
 
-這些 HOC 並不是每個 component 都會擁有，舉例來說， relation 就是在 relation type 的 plugin 才會需要處理的，而決定 component 要有哪些 HOC 則是利用 visitor，以 CannerCMS 的 default [hoc visitors](https://github.com/Canner/react-cms-core/blob/master/src/visitors/hocs.js) 為例，就會依照 `type`, `ui` 去決定要怎麼給予 `node.hocs` 的值。
+這些 HOC 並不是每個 component 都會擁有，舉例來說， relation 就是在 relation type 的 plugin 才會需要處理的，而決定 component 要有哪些 HOC 則是利用 **visitor**，以 CannerCMS 的 default [hoc visitors](https://github.com/Canner/react-cms-core/blob/master/src/visitors/hocs.js) 為例，就會依照 `type`, `ui` 去決定要怎麼給予 `node.hocs` 的值。
 
 >要注意到的是這些 HOCs 是具有相依關係的，順序不可隨意變更。
 
@@ -43,7 +43,7 @@ id: `info/name`
 ```
 
 ### routeMiniApp
-在 CannerCMS 中，我們利用 `App` 去管理 data 以及所有修改的動作, `routeMiniApp` 利用 `routes` 以及 `params` 去判斷是否在這一層的 component 中會需要 new 一個 App instance 來處理這個 components 的動作，並且會有發佈按鈕在右下方，而也會提供 `deploy`,` renderButton` 兩個 method 給 component 使用。
+在 CannerCMS 中，我們利用 `App` 去管理資料以及所有修改的動作， CMS 最外層的 Provider 就是掌管著直接與 server 端溝通的 App，而為了支援 routing 功能，我們必須確保每一個頁面之間都是不相干的，所以`routeMiniApp` 利用 `routes` 以及 `params` 去判斷是否在這一頁面的 component 中會需要 new 一個 App instance 來處理這目前頁面的動作，而不直接與 Provider 的 App 接觸，並且會有發佈按鈕在右下方，而也會提供 `deploy`,` renderButton` 兩個方法給 component 使用。
 
 get props
 ```js
@@ -72,7 +72,7 @@ pass props
 ```
 ### withQuery
 
-負責抓取以及訂閱資料。
+負責取得以及訂閱資料。每個 components 都會從這個 HOC 自行取得資料，而不仰賴於 parent component 的向下傳遞，可以讓每個 component 的邏輯都變得更簡單，parent 不必理會要傳遞給 children 的資料是什麼，也降低了 CMS 的介面和資料結構之間的相關性。另外在這裡也會向 app 訂閱事件，當資料修改時就會造成這個 component 的重新渲染。
 
 get context
 ```js
@@ -102,7 +102,12 @@ pass props
 ```
 
 ### withRoute
-利用 `params`, `routes` 判斷這個 component 是 1. 正常顯示 2. 只顯示 children 3. 不顯示
+
+為了實作 routing 功能，**withRoute** 利用 `params`, `routes` 判斷這個 component 是:
+1. 正常顯示
+2. 只顯示 children 
+3. 不顯示
+
 get props
 ```
 {
@@ -116,7 +121,8 @@ get props
 ```
 
 ### miniApp
-在有彈出視窗類型的 components 會希望要多一個 App 去處理資料的 cache。
+
+在 CannerCMS 中，我們利用 `App` 去管理資料以及所有修改的動作， CMS 最外層的 Provider 就是掌管著直接與 server 端溝通的 App，而在彈出視窗這類形的元件，我們會希望在使用者確認後才真的將 `actions` 都發送到最上層的 App。
 
 get contexts
 ```js
@@ -147,7 +153,7 @@ pass contexts
 
 ### relation
 
-利用 relation 的資訊，fetch relation 的 data，讓 component 拿到的不只是 relation 的 id 而已，而是真實的資料。
+利用 relation 的資訊，取得真實的資料，讓 component 拿到的不只是 relation 的 id 而已，而是真實的資料。
 
 get contexts
 ```js

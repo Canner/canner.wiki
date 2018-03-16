@@ -1,3 +1,16 @@
+## TOC
+
+  - [Introduction](#introduction)
+  - [hocs](#hocs)
+    - [connectId](#connectid)
+    - [routeMiniApp](#routeminiapp)
+    - [withQuery](#withquery)
+    - [withRoute](#withroute)
+    - [miniApp](#miniapp)
+    - [relation](#relation)
+    - [withRequest](#withrequest)
+    - [withTitleAndDescription](#withtitleanddescription)
+
 ## Introduction
 為了保持 CMS component 的乾淨以及開發上的簡易度，我們將許多的資料處理邏輯都放置在 HOC 處理，這些 HOC 會在 generator prerender 時，被加入到原本的 `component` 之中，同時也會提供給 component 需要的 `props` 像是 `onChange` 或是 `value` 等等，目前共有以下幾種。
 
@@ -14,6 +27,7 @@
 這些 HOC 並不是每個 component 都會擁有，舉例來說， relation 就是在 relation type 的 plugin 才會需要處理的，而決定 component 要有哪些 HOC 則是利用 **visitor**，以 CannerCMS 的 default [hoc visitors](https://github.com/Canner/react-cms-core/blob/master/src/visitors/hocs.js) 為例，就會依照 `type`, `ui` 去決定要怎麼給予 `node.hocs` 的值。
 
 >要注意到的是這些 HOCs 是具有相依關係的，順序不可隨意變更。
+## hocs
 
 ### connectId
 利用 parent 傳遞下來的 id 以及 component 本身的 name 組合成 id。

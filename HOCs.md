@@ -1,8 +1,9 @@
 ## TOC
 
+  - [TOC](#toc)
   - [Introduction](#introduction)
   - [hocs](#hocs)
-    - [connectId](#connectid)
+    - [connectIdAndContext](#connectidandcontext)
     - [routeMiniApp](#routeminiapp)
     - [withQuery](#withquery)
     - [withRoute](#withroute)
@@ -12,25 +13,19 @@
     - [withTitleAndDescription](#withtitleanddescription)
 
 ## Introduction
-為了保持 CMS component 的乾淨以及開發上的簡易度，我們將許多的資料處理邏輯都放置在 HOC 處理，這些 HOC 會在 generator prerender 時，被加入到原本的 `component` 之中，同時也會提供給 component 需要的 `props` 像是 `onChange` 或是 `value` 等等，目前共有以下幾種。
 
 [source](https://github.com/Canner/react-cms-core/tree/master/src/hocs)
-- connectId
-- routeMiniApp
-- withQuery
-- withRoute
-- miniApp
-- relation
-- withRequest
-- withTitleAndDescription
 
-這些 HOC 並不是每個 component 都會擁有，舉例來說， relation 就是在 relation type 的 plugin 才會需要處理的，而決定 component 要有哪些 HOC 則是利用 **visitor**，以 CannerCMS 的 default [hoc visitors](https://github.com/Canner/react-cms-core/blob/master/src/visitors/hocs.js) 為例，就會依照 `type`, `ui` 去決定要怎麼給予 `node.hocs` 的值。
+為了保持 CMS component 的乾淨以及開發上的簡易度，我們將許多的資料處理邏輯都放置在 HOC 處理，這些 HOC 會在 generator prerender 時，被加入到原本的 `component` 之中，同時也會提供給 component 需要的 `props` 像是 `onChange` 或是 `value` 等等。
 
 >要注意到的是這些 HOCs 是具有相依關係的，順序不可隨意變更。
+
 ## hocs
 
-### connectId
-利用 parent 傳遞下來的 id 以及 component 本身的 name 組合成 id。
+> 依照從上到下的 HOCs 順序介紹
+
+### connectIdAndContext
+利用 parent 傳遞下來的 id 以及 component 本身的 name 組合成 id。並且將所有 context 資料都用 props 傳遞下去。
 
 get props:
 ```js
@@ -57,7 +52,7 @@ id: `info/name`
 ```
 
 ### routeMiniApp
-在 CannerCMS 中，我們利用 `App` 去管理資料以及所有修改的動作， CMS 最外層的 Provider 就是掌管著直接與 server 端溝通的 App，而為了支援 routing 功能，我們必須確保每一個頁面之間都是不相干的，所以`routeMiniApp` 利用 `routes` 以及 `params` 去判斷是否在這一頁面的 component 中會需要 new 一個 App instance 來處理這目前頁面的動作，而不直接與 Provider 的 App 接觸，並且會有發佈按鈕在右下方，而也會提供 `deploy`,` renderButton` 兩個方法給 component 使用。
+`routeMiniApp` 提供每個頁面一個全新的資料集，讓彼此不互相干擾，並且會在 `renderChildren` 中加入`確認`以及`取消`按鈕。
 
 get props
 ```js
@@ -74,13 +69,29 @@ pass props
 ```js
 {
   deploy: () => void,
-  renderButton: ({
-    disabled: boolean,
-    style: object,
-    buttonType = 'CREATE' | 'UPDATE',
-    key: string,
+  renderChildren: ({
     id: string,
-    callback: Function
+    routes: Array<string>
+  }, {
+    // Props of deploy button
+    disabled?: boolean,
+    style?: Object,
+    key?: string,
+    id?: string,
+    onClick?: (key?: string, id?: string, callback?: Function) => Promise<*>,
+    callback?: Function,
+    text?: React.Node | string,
+    hidden?: boolean
+  }, {
+    // Props of cancel button
+    disabled?: boolean,
+    style?: Object,
+    key?: string,
+    id?: string,
+    onClick?: (key?: string, id?: string, callback?: Function) => Promise<*>,
+    callback?: Function,
+    text?: React.Node | string,
+    hidden?: boolean
   }) => React$Node
 }
 ```

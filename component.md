@@ -1,0 +1,198 @@
+## Intro
+
+## Props
+
+### Basic
+
+<table>
+  <tr>
+    <th>name</th>
+    <th>type</th>
+    <th>description</th>
+  </tr>
+  <tr>
+    <td>title</td>
+    <td>string</td>
+    <td>the label of this field</td>
+  </tr>
+  <tr>
+    <td>description</td>
+    <td>string</td>
+    <td>the descript of this field</td>
+  </tr>
+  <tr>
+    <td>keyName</td>
+    <td>string</td>
+    <td>the key</td>
+  </tr>
+  <tr>
+    <td>refId</td>
+    <td>RefId</td>
+    <td>To get the right data, every component has its unique RefId. See <a href="#refid">refId</a> for details</td>
+  </tr>
+  <tr>
+    <td>items</td>
+    <td>object</td>
+    <td>The items in schema. For examples, an object schema:
+      <pre><code>{type: 'object', items: {name: {type: 'string'}}}</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <td>renderChildren</td>
+    <td><code>(childrenProps | (ComponentNode => childrenProps)) => React.Node</code></td>
+    <td>In parent-type components such as <em>object components</em> or some <em>array components</em>, they use this method to render their children without concerning what value should pass or what components should render. See <a href="#renderchildren">renderChildren</a> for details.</td>
+  </tr>
+  <tr>
+    <td>renderConfirmButton</td>
+    <td><code>(btnProps) => React.Node</code></td>
+    <td>Render confirm button. See <a href="#renderbutton">renderButton</a> for details</td>
+  </tr>
+  <tr>
+    <td>renderCancelButton</td>
+    <td><code>(btnProps) => React.Node</code></td>
+    <td>Render cancel button. See <a href="#renderbutton">renderButton</a> for details</td>
+  </tr>
+  <tr>
+    <td>createEmptyData</td>
+    <td>CannerSchema => any</td>
+    <td>Get a canner schema and return the corresponding empty data.</td>
+  </tr>
+  <tr>
+    <td>transformData</td>
+    <td><code>any => any</code></td>
+    <td>Change data to be immtuable</td>
+  </tr>
+  <tr>
+    <td>onChange</td>
+    <td>(refId, changeType, value) => Promise<*></td>
+    <td>See <a href="#onchange">onChange</a> for details</td>
+  </tr>
+</table>
+
+### Advanced
+
+<table>
+  <tr>
+    <td>name</td>
+    <td>type</td>
+    <td>description</td>
+  </tr>
+  <tr>
+    <td>query</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>onChange</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>fetch</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>subscribe</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>request</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>deploy</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>reset</td>
+    <td></td>
+    <td></td>
+  </tr>
+</table>
+
+### Details
+#### refId
+
+
+#### renderChildren
+
+Given by Generator, parents-type components can simply render their children with this method.
+
+```js
+type childrenProps = {
+  refId: RefId,
+  routes: Array<string>
+  ...othersPropsYouWantToChildren
+}
+type renderChildren = (childrenProps | (Node => childrenProps)) => React.Node
+```
+
+<div style="color:red;">IMPORTANT</div>
+
+> `refId` and `routes` are required in childrenProps, for correct data and route feature
+
+```jsx
+// assuming the schema:
+// {
+//   info: {
+//     type: 'object',
+//     items: {
+//       name: {
+//         type: 'string',
+//         ui: 'textarea'
+//       }
+//     }
+//   }
+// }
+// 
+// we simply create a dump object component to render the `info` data
+class extends ObjectComponent extends React.Component {
+  render() {
+    const {renderChildren, refId, routes} = this.props;
+    return (
+      <div>
+        {
+          // just call renderChildren
+          renderChildren({
+            refId,
+            routes
+          })
+        }
+      </div>
+    )
+  }
+}
+```
+
+**Hide children**
+
+You can pass the `hidden` prop to decide whether or not the child should be rendered.
+
+```jsx
+class extends ObjectComponent extends React.Component {
+  render() {
+    const {renderChildren, refId, routes, uiParams} = this.props;
+    const {defaultKey} = uiParams;
+    return (
+      <div>
+        {
+          // only render the child that has keyName === defaultKey
+          renderChildren(child => ({
+            refId,
+            routes,
+            hidden: defaultKey !== child.keyName
+          }))
+        }
+      </div>
+    )
+  }
+}
+```
+
+
+#### renderButton
+#### onChange

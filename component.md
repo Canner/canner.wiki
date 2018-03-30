@@ -117,15 +117,15 @@
 ### Details
 #### refId
 
-
 #### renderChildren
 
-Given by Generator, parents-type components can simply render their children with this method.
+Given by Generator, parents components can simply render their children with this method.
 
 ```js
 type childrenProps = {
   refId: RefId,
-  routes: Array<string>
+  routes: Array<string>,
+  hidden?: boolean,
   ...othersPropsYouWantToChildren
 }
 type renderChildren = (childrenProps | (Node => childrenProps)) => React.Node
@@ -168,7 +168,7 @@ class extends ObjectComponent extends React.Component {
 }
 ```
 
-**Hide children**
+*Hide children*
 
 You can pass the `hidden` prop to decide whether or not the child should be rendered.
 
@@ -195,4 +195,71 @@ class extends ObjectComponent extends React.Component {
 
 
 #### renderButton
+
+You can use these methods to render `confirm` or `cancel` button, their default `onClick` prop are `deploy` and `reset` method. These buttons are used in `Modal` in your component.
+
+```jsx
+type buttonProps = {
+  refId: RefId,
+  disabled?: boolean,
+  style?: Object,
+  onClick?: (entryKey?: string, recordId?: string, callback?: Function) => Promise<*>,
+  callback?: Function,
+  text?: React.Node | string,
+  hidden?: boolean
+}
+type renderConfirmButton = buttonProps => React.Node;
+type renderCancelButton = buttonProps => React.Node;
+```
+
+*examples*
+
+```jsx
+class MyArrayComponent extends React.Component {
+  state = {
+    openedIndex: 0,
+    modalVisible: false
+  }
+
+  open = index => {
+    this.setState({
+      openedIndex: index,
+      visible: true
+    });
+  }
+
+  close = () => {
+    this.setState({
+      visible: false
+    });
+  }
+
+  render() {
+    const {renderConfirm, refId, value} = this.props;
+    const {visible, openedIndex} = this.state;
+    return (
+      <div>
+        
+        {
+          value.map((v, i) => <button key={i} onClick={() => this.open(i)}>EDIT</button>)
+        }
+
+        <CreateModal visible={visible}>
+          {renderChildren({
+            refId: refId.child(openedIndex)
+          })}
+          {renderConfirmButton({
+            refId: refId.child(openedIndex),
+            callback: this.close
+          })}
+          {renderCancelButton({
+            refId: refId.child(openedIndex),
+            callback: this.close
+          })}
+        </CreateModal>
+      </div>
+    );
+  }
+}
+```
 #### onChange

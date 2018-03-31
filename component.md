@@ -43,6 +43,11 @@
     <td>In parent-type components such as <em>object components</em> or some <em>array components</em>, they use this method to render their children without concerning what value should pass or what components should render. See <a href="#renderchildren">renderChildren</a> for details.</td>
   </tr>
   <tr>
+    <td>renderComponent</td>
+    <td><code>(refId: RefId) => React.Node</code></td>
+    <td>In some cases, a component may want render the node which is not its child, so this method let it happens. See <a href="#rendercomponent">renderComponent</a> for details.</td>
+  </tr>
+  <tr>
     <td>renderConfirmButton</td>
     <td><code>(btnProps) => React.Node</code></td>
     <td>Render confirm button. See <a href="#renderbutton">renderButton</a> for details</td>
@@ -119,7 +124,7 @@
 
 #### renderChildren
 
-Given by Generator, parents components can simply render their children with this method.
+Parents components can simply render their children with this method.
 
 ```js
 type childrenProps = {
@@ -221,6 +226,66 @@ class extends ObjectComponent extends React.Component {
 }
 ```
 
+### renderComponent
+
+Use this method to render the component you want.
+
+> You should NOT use this method to render your children because this method will traverse the componentTree to find the component which `refId` correspond and it will spend more effort.
+
+```js
+type renderComponent = RefId => React.Node
+```
+
+```jsx
+// assuming the schema of this component
+// {
+//   type: 'object',
+//   items: {
+//     options: {
+//       type: 'array',
+//       items: {
+//         type: 'string',
+//       }
+//     },
+//     variants: {
+//       type: 'array',
+//       items: {
+//         ...
+//       }
+//     }
+//   }
+// }
+class VairantsObject extends React.Component {
+  handleOptions = () => {
+    // ...
+    this.props.onChange(...);
+  }
+
+  handleTabs = () => {
+    // ...
+    this.props.onChange(...);
+  }
+
+  render() {
+    const {renderComponent, items, value} = this.props;
+    return (
+      <div>
+        {/* component deals with the options */}
+        <Options onChange={this.handleOptions} value={value.get('options').toJS()}/>
+
+        {/* component deals with the variants */}
+        <Tabs onChange={this.handleTabs}>
+          {value.map((v, i) => (
+            <TabPane key={i}>
+              {renderComponent(refId.child(`variants/${i}`))}
+            </TabPane>
+          ))}
+        </Tabs>
+      </div>
+    );
+  }
+}
+```
 
 #### renderButton
 

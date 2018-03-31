@@ -123,17 +123,15 @@ Given by Generator, parents components can simply render their children with thi
 
 ```js
 type childrenProps = {
-  refId: RefId,
-  routes: Array<string>,
+  refId?: RefId,
   hidden?: boolean,
   ...othersPropsYouWantToChildren
 }
 type renderChildren = (childrenProps | (Node => childrenProps)) => React.Node
 ```
 
-<div style="color:red;">IMPORTANT</div>
-
-> `refId` and `routes` are required in childrenProps, for correct data and route feature
+*object component*
+> `refId` are required for array components to choose which index , for correct data and route feature
 
 ```jsx
 // assuming the schema:
@@ -152,14 +150,46 @@ type renderChildren = (childrenProps | (Node => childrenProps)) => React.Node
 // we simply create a dump object component to render the `info` data
 class extends ObjectComponent extends React.Component {
   render() {
-    const {renderChildren, refId, routes} = this.props;
+    const {renderChildren} = this.props;
     return (
       <div>
         {
           // just call renderChildren
-          renderChildren({
-            refId,
-            routes
+          renderChildren()
+        }
+      </div>
+    )
+  }
+}
+```
+
+*array component*
+> You have to pass `refId` to let children get the correct data of array.
+```jsx
+// assuming the schema:
+// {
+//   posts: {
+//     type: 'array',
+//     items: {
+//       title: {
+//         type: 'string',
+//         ui: 'textarea'
+//       }
+//     }
+//   }
+// }
+// 
+// render all children
+class extends ArrayComponent extends React.Component {
+  render() {
+    const {renderChildren, refId, value} = this.props;
+    return (
+      <div>
+        {
+          value.map((v, i) => {
+            return renderChildren({
+              refId: refId.child(i)
+            })    
           })
         }
       </div>
@@ -175,15 +205,13 @@ You can pass the `hidden` prop to decide whether or not the child should be rend
 ```jsx
 class extends ObjectComponent extends React.Component {
   render() {
-    const {renderChildren, refId, routes, uiParams} = this.props;
+    const {renderChildren, uiParams} = this.props;
     const {defaultKey} = uiParams;
     return (
       <div>
         {
           // only render the child that has keyName === defaultKey
           renderChildren(child => ({
-            refId,
-            routes,
             hidden: defaultKey !== child.keyName
           }))
         }

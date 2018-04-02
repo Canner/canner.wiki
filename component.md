@@ -173,7 +173,7 @@ class extends ObjectComponent extends React.Component {
 }
 ```
 
-#### CMSComponent
+#### LiteCMS
 
 Use this method to render the component you want.
 
@@ -181,7 +181,7 @@ Use this method to render the component you want.
 
 
 ```jsx
-import {CMSComponent} from '@canner/react-cms-helpers';
+import {LiteCMS} from '@canner/react-cms-helpers';
 
 // assuming the schema of this component
 // {
@@ -223,7 +223,7 @@ class VairantsObject extends React.Component {
         <Tabs onChange={this.handleTabs}>
           {value.map((v, i) => (
             <TabPane key={i}>
-              <CMSComponent refId={refId.child(`variants/${i}`)}/>
+              <LiteCMS refId={refId.child(`variants/${i}`)}/>
             </TabPane>
           ))}
         </Tabs>

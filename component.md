@@ -4,7 +4,7 @@
     - [Advanced](#advanced)
   - [@canner/react-cms-helpers](#cannerreact-cms-helpers)
     - [Components](#components)
-      - [Children](#children)
+      - [Item](#item)
       - [LiteCMS](#litecms)
       - [Buttons](#buttons)
     - [Methods](#methods)
@@ -92,7 +92,7 @@ React CMS Helpers is a utility library for CMS Component. It contains useful com
 
 ### Components
 
-#### Children
+#### Item
 
 Parents components can simply render their children with this component.
 
@@ -100,7 +100,7 @@ Parents components can simply render their children with this component.
 > `refId` are required for array components to choose which index , for correct data and route feature
 
 ```jsx
-import {Children} from '@canner/react-cms-helpers';
+import {Item} from '@canner/react-cms-helpers';
 // assuming the schema:
 // {
 //   info: {
@@ -119,7 +119,7 @@ class extends ObjectComponent extends React.Component {
   render() {
     return (
       <div>
-        <Children />
+        <Item />
       </div>
     )
   }
@@ -130,7 +130,7 @@ class extends ObjectComponent extends React.Component {
 
 > You have to pass refId to let children get the correct data of array.
 ```jsx
-import {Children} from '@canner/react-cms-helpers';
+import {Item} from '@canner/react-cms-helpers';
 // assuming the schema:
 // {
 //   posts: {
@@ -152,7 +152,7 @@ class extends ArrayComponent extends React.Component {
       <div>
         {
           value.map((v, i) => (
-            <Children key={i} refId={refId.child(i)} />
+            <Item key={i} refId={refId.child(i)} />
           ))
         }
       </div>
@@ -166,7 +166,7 @@ class extends ArrayComponent extends React.Component {
 You can pass the hidden prop to decide whether or not the child should be rendered.
 
 ```jsx
-import {Children} from '@canner/react-cms-helpers';
+import {Item} from '@canner/react-cms-helpers';
 
 class extends ObjectComponent extends React.Component {
   render() {
@@ -174,7 +174,7 @@ class extends ObjectComponent extends React.Component {
     const {defaultKey} = uiParams;
     return (
       <div>
-        <Children
+        <Item
           uiParams={uiParams}
           filter={child => defaultKey === child.keyName}
         />
@@ -307,7 +307,7 @@ You can use these component to render confirm or cancel button, their default on
 
 *examples*
 ```jsx
-import {Children, ConfirmButton, CancelButton} from '@canner/react-cms-helpers';
+import {Item, ConfirmButton, CancelButton} from '@canner/react-cms-helpers';
 
 class MyArrayComponent extends React.Component {
   state = {
@@ -339,7 +339,7 @@ class MyArrayComponent extends React.Component {
         }
 
         <CreateModal visible={visible}>
-          <Children refId={refId.child(openedIndex)} />
+          <Item refId={refId.child(openedIndex)} />
           <ConfirmButton refId={refId.child(openedIndex)}
             callback={this.close}
           />

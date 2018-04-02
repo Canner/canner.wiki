@@ -11,16 +11,6 @@
     <th>description</th>
   </tr>
   <tr>
-    <td>title</td>
-    <td>string</td>
-    <td>the label of this field</td>
-  </tr>
-  <tr>
-    <td>description</td>
-    <td>string</td>
-    <td>the descript of this field</td>
-  </tr>
-  <tr>
     <td>keyName</td>
     <td>string</td>
     <td>the key</td>
@@ -36,36 +26,6 @@
     <td>The items in schema. For examples, an object schema:
       <pre><code>{type: 'object', items: {name: {type: 'string'}}}</code></pre>
     </td>
-  </tr>
-  <tr>
-    <td>renderChildren</td>
-    <td><code>(childrenProps | (ComponentNode => childrenProps)) => React.Node</code></td>
-    <td>In parent-type components such as <em>object components</em> or some <em>array components</em>, they use this method to render their children without concerning what value should pass or what components should render. See <a href="#renderchildren">renderChildren</a> for details.</td>
-  </tr>
-  <tr>
-    <td>renderComponent</td>
-    <td><code>(refId: RefId) => React.Node</code></td>
-    <td>In some cases, a component may want render the node which is not its child, so this method let it happens. See <a href="#rendercomponent">renderComponent</a> for details.</td>
-  </tr>
-  <tr>
-    <td>renderConfirmButton</td>
-    <td><code>(btnProps) => React.Node</code></td>
-    <td>Render confirm button. See <a href="#renderbutton">renderButton</a> for details</td>
-  </tr>
-  <tr>
-    <td>renderCancelButton</td>
-    <td><code>(btnProps) => React.Node</code></td>
-    <td>Render cancel button. See <a href="#renderbutton">renderButton</a> for details</td>
-  </tr>
-  <tr>
-    <td>createEmptyData</td>
-    <td>CannerSchema => any</td>
-    <td>Get a canner schema and return the corresponding empty data.</td>
-  </tr>
-  <tr>
-    <td>transformData</td>
-    <td><code>any => any</code></td>
-    <td>Change data to be immtuable</td>
   </tr>
   <tr>
     <td>onChange</td>
@@ -84,11 +44,6 @@
   </tr>
   <tr>
     <td>query</td>
-    <td></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>onChange</td>
     <td></td>
     <td></td>
   </tr>
@@ -119,26 +74,22 @@
   </tr>
 </table>
 
-### Details
-#### refId
 
-#### renderChildren
+## @canner/react-cms-helpers 
 
-Parents components can simply render their children with this method.
+React CMS Helpers is a utility library for CMS Component. It contains useful components for rendering, methods for dealing with data.
 
-```js
-type childrenProps = {
-  refId?: RefId,
-  hidden?: boolean,
-  ...othersPropsYouWantToChildren
-}
-type renderChildren = (childrenProps | (Node => childrenProps)) => React.Node
-```
+### Components
+
+#### Children
+
+Parents components can simply render their children with this component.
 
 *object component*
 > `refId` are required for array components to choose which index , for correct data and route feature
 
 ```jsx
+import {Children} from '@canner/react-cms-helpers';
 // assuming the schema:
 // {
 //   info: {
@@ -155,13 +106,9 @@ type renderChildren = (childrenProps | (Node => childrenProps)) => React.Node
 // we simply create a dump object component to render the `info` data
 class extends ObjectComponent extends React.Component {
   render() {
-    const {renderChildren} = this.props;
     return (
       <div>
-        {
-          // just call renderChildren
-          renderChildren()
-        }
+        <Children />
       </div>
     )
   }
@@ -169,8 +116,10 @@ class extends ObjectComponent extends React.Component {
 ```
 
 *array component*
-> You have to pass `refId` to let children get the correct data of array.
+
+> You have to pass refId to let children get the correct data of array.
 ```jsx
+import {Children} from '@canner/react-cms-helpers';
 // assuming the schema:
 // {
 //   posts: {
@@ -187,15 +136,13 @@ class extends ObjectComponent extends React.Component {
 // render all children
 class extends ArrayComponent extends React.Component {
   render() {
-    const {renderChildren, refId, value} = this.props;
+    const {refId, value} = this.props;
     return (
       <div>
         {
-          value.map((v, i) => {
-            return renderChildren({
-              refId: refId.child(i)
-            })    
-          })
+          value.map((v, i) => (
+            <Children key={i} refId={refId.child(i)} />
+          ))
         }
       </div>
     )
@@ -205,38 +152,37 @@ class extends ArrayComponent extends React.Component {
 
 *Hide children*
 
-You can pass the `hidden` prop to decide whether or not the child should be rendered.
+You can pass the hidden prop to decide whether or not the child should be rendered.
 
 ```jsx
+import {Children} from '@canner/react-cms-helpers';
+
 class extends ObjectComponent extends React.Component {
   render() {
-    const {renderChildren, uiParams} = this.props;
+    const {uiParams} = this.props;
     const {defaultKey} = uiParams;
     return (
       <div>
-        {
-          // only render the child that has keyName === defaultKey
-          renderChildren(child => ({
-            hidden: defaultKey !== child.keyName
-          }))
-        }
+        <Children
+          uiParams={uiParams}
+          filter={child => defaultKey === child.keyName}
+        />
       </div>
-    )
+    );
   }
 }
 ```
 
-### renderComponent
+#### CMSComponent
 
 Use this method to render the component you want.
 
-> You should NOT use this method to render your children because this method will traverse the componentTree to find the component which `refId` correspond and it will spend more effort.
+> You should NOT use this component to render your children because this component will traverse the componentTree to find the component which refId correspond and it will spend more effort.
 
-```js
-type renderComponent = RefId => React.Node
-```
 
 ```jsx
+import {CMSComponent} from '@canner/react-cms-helpers';
+
 // assuming the schema of this component
 // {
 //   type: 'object',
@@ -277,7 +223,7 @@ class VairantsObject extends React.Component {
         <Tabs onChange={this.handleTabs}>
           {value.map((v, i) => (
             <TabPane key={i}>
-              {renderComponent(refId.child(`variants/${i}`))}
+              <CMSComponent refId={refId.child(`variants/${i}`)}/>
             </TabPane>
           ))}
         </Tabs>
@@ -287,27 +233,71 @@ class VairantsObject extends React.Component {
 }
 ```
 
-#### renderButton
+#### Buttons
 
-You can use these methods to render `confirm` or `cancel` button, their default `onClick` prop are `deploy` and `reset` method. These buttons are used in `Modal` in your component.
+You can use these component to render confirm or cancel button, their default onClick prop are deploy and reset method. These buttons are used in Modal in your component.
 
-```jsx
-type buttonProps = {
-  refId: RefId,
-  disabled?: boolean,
-  style?: Object,
-  onClick?: (entryKey?: string, recordId?: string, callback?: Function) => Promise<*>,
-  callback?: Function,
-  text?: React.Node | string,
-  hidden?: boolean
-}
-type renderConfirmButton = buttonProps => React.Node;
-type renderCancelButton = buttonProps => React.Node;
-```
+<table>
+  <tr>
+    <th>name</th>
+    <th>type</th>
+    <th>default</th>
+    <th>description</th>
+  </tr>
+  <tr>
+    <td>refId</td>
+    <td>RefId</td>
+    <td><code>this.props.refId</code></td>
+    <td>Give a refId to decide the action will deploy or reset which one entryKey.</td>
+  </tr>
+  <tr>
+    <td>disabled</td>
+    <td>boolean</td>
+    <td>false</td>
+    <td>readOnly</td>
+  </td>
+  <tr>
+    <td>style</td>
+    <td><code>{[string]: any}</code></td>
+    <td>-</td>
+    <td>-</td>
+  </tr>
+  <tr>
+    <td>onClick</td>
+    <td><code>(refId: RefId, callback?: Function) => Promise<*></code></td>
+    <td>deploy/reset</td>
+    <td>-</td>
+  </tr>
+  <tr>
+    <td>callback</td>
+    <td><code>Function</code></td>
+    <td>-</td>
+    <td>-</td>
+  </tr>
+  <tr>
+    <td>text</td>
+    <td><code>React.Node | string</code></td>
+    <td>-</td>
+    <td>Enter/Cancel</td>
+  </tr>
+  <tr>
+    <td>component</td>
+    <td><code>React.ComponentType<*></code></td>
+    <td>antd.Button</td>
+    <td>-</td>
+  </tr>
+  <tr>
+    <td>filter</td>
+    <td><code>Node => boolean</code></td>
+    <td>-</td>
+    <td>Decide which children will be rendered</td>
+  </tr>
+</table>
 
 *examples*
-
 ```jsx
+import {Children, ConfirmButton, CancelButton} from '@canner/react-cms-helpers';
+
 class MyArrayComponent extends React.Component {
   state = {
     openedIndex: 0,
@@ -338,21 +328,57 @@ class MyArrayComponent extends React.Component {
         }
 
         <CreateModal visible={visible}>
-          {renderChildren({
-            refId: refId.child(openedIndex)
-          })}
-          {renderConfirmButton({
-            refId: refId.child(openedIndex),
-            callback: this.close
-          })}
-          {renderCancelButton({
-            refId: refId.child(openedIndex),
-            callback: this.close
-          })}
+          <Children refId={refId.child(openedIndex)} />
+          <ConfirmButton refId={refId.child(openedIndex)}
+            callback={this.close}
+          />
+          <CancelButton refId={refId.child(openedIndex)}
+            callback={this.close}
+          />
         </CreateModal>
       </div>
     );
   }
 }
 ```
-#### onChange
+
+### Methods
+
+#### createEmptyData
+```js
+type createEmptyData = CannerSchema => ImmutableData
+```
+
+```js
+import {createEmptyData} from '@canner/react-cms-helpers';
+const test1 = {
+  type: 'string',
+}
+const test2 = {
+  type: 'object',
+  items: {
+    name: {
+      type: 'string'
+    }
+  }
+}
+console.log(createEmptyData(test1), createEmptyData(test2));
+// '', {name: ''}
+
+```
+
+#### transformData
+```js
+type transformData = * => ImmutableData
+```
+
+```js
+import {transformData} from '@canner/react-cms-helpers';
+const test1 = 'test1';
+const test2 = {
+  test2: ['test2']
+}
+console.log(transformData(test1), transformData(test2));
+// 'test1', Immutable.Map[1]
+
+```

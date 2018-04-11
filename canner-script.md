@@ -43,7 +43,7 @@ To describe the schema of cms data easier, we create `canner-script` to let deve
 To parse the `jsx`, we use `babel` with `bable-plugin-transform-react-jsx`, and choose the `canner-script` as the builder of `jsx`.
 
 **in**
-> notice the comment on the top, it chooses canner-script as the builder
+> notice the comment on the top, it declares canner-script as the builder
 ```jsx
 /** @jsx c */
 import c from 'canner-script';

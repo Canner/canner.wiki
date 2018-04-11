@@ -39,9 +39,31 @@
     </td>
   </tr>
   <tr>
+    <td>uiParams</td>
+    <td>object</td>
+    <td>
+      The configuration of ui.
+    </td>
+  </tr>
+  <tr>
+    <td>disabled</td>
+    <td>boolean | {create: boolean, update: boolean, delete: boolean}</td>
+    <td>Only the array type components will get the disabled Object</td>
+  </tr>
+  <tr>
+    <td>imageServiceConfig</td>
+    <td>ImageServiceConfig</td>
+    <td>The configuration for antd upload. See <a href="#imageserviceconfig">imageServiceConfig</a> for details.</td>
+  </tr>
+  <tr>
     <td>onChange</td>
     <td>(refId, changeType, value) => Promise<*></td>
     <td>See <a href="#onchange">onChange</a> for details</td>
+  </tr>
+  <tr>
+    <td>goTo</td>
+    <td>string => void</td>
+    <td>the method direct to other page</td>
   </tr>
 </table>
 
@@ -393,3 +415,52 @@ console.log(transformData(test1), transformData(test2));
 // 'test1', Immutable.Map[1]
 
 ```
+
+## Test(Draft)
+
+### @canner/react-cms-simulator
+
+
+#### Situation
+- simple (string, boolean, ...)
+
+  ```js
+  import {store, wrap} from '@canner/react-cms-simulator';
+  store.setValue={info: {test: 123}};
+  const MockComponent = wrap(Input);
+  expect(<MockComponent } refId={new RefId('info/test')} />).toMatchSnapShot();
+  ```
+- hasItem (object, array)
+
+  ```js
+  const MockComponent = Simulator(Fieldset);
+  expect(<MockComponent
+    initValue={{
+      test: {
+        test: 123
+      }
+    }}
+    refId={new RefId('test').child('test')}
+  >
+    <Input />
+  </MockComponent>).toMatchSnapShot();
+  ```
+
+- hasLiteCMS (variants)
+
+  ```js
+  const MockComponent = Simulator(Variants);
+  expect(<MockComponent
+    initValue={{
+      test: {
+        test: 123
+      }
+    }}
+    LiteCMS={Input}
+    refId={new RefId('test').child('test')}
+  />).toMatchSnapShot();
+  ```
+
+- hasPopup (popup, gallery)
+- relation 
+- nested

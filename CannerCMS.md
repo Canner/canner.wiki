@@ -9,6 +9,31 @@
   - [prerender](#prerender)
   - [render](#render)
 
+
+## Stages
+There are four stages in a Canner CMS workflow. The previous two worked in `canner-schema-loader` which is a `webpack-loader` and the latter two worked at runtime.
+
+- Transformation
+- Compiliation
+- Prerendering
+- Rendering
+
+### Stage 1: Transformation
+
+A [canner.schema.js]() that describes the schema of data is written with the `jsx` language, so the first stage of the workflow is transforming `jsx` to a JSON object called [canner schema]().
+
+### Stage 2: Compiliation
+
+In this stage, we use `canner schema` and [visitors]() to compile the `canner schema` and generate the [component tree]().
+
+### Stage 3: Prerendering
+
+Before rendering, we have to wrap all components with the necessary [HOCs](), these HOCs will deal with the most of arithmetic logic for components such as `routing`, `relation data`, and so on.
+
+### Stage 4: Rendering
+
+With component tree, the CMS will be rendered.
+
 ## Introduction
 
 CannerCMS 分為兩個 React Components: `Provider` 以及 `Generator`。 `Provider` 負責處理資料的 `CRUD`，`Generator` 則是處理畫面的渲染。

@@ -93,7 +93,7 @@ There are serveral available tags, most of them represent the types of cms data,
   - relation
   - array
   - object
-- layout
+- layouts
   - body
   - tabs
   - collapse
@@ -347,7 +347,7 @@ module.exports = <root>
 
 ```js
 // cms.js
-import CMS from '@canner/react-cms-core';
+import {CMS} from '@canner/react-cms-core';
 import MyCardLayout from 'path/to/card';
 
 class Example extends React.Component {
@@ -356,7 +356,7 @@ class Example extends React.Component {
       <CMS
         {...otherProps}
         layout={{
-          name: MyCardLayout
+          Card: MyCardLayout
         }}
       />
     )

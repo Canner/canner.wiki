@@ -10,8 +10,8 @@ npm install --save-dev @canner/canner-schema-loader
 We use `@canner/canner-script` as the builder of `jsx`.
 
 > More Info
-> [transform jsx](https://babeljs.io/docs/plugins/transform-react-jsx/)
-> [@canner/canner-script](canner-script)
+> - [transform jsx](https://babeljs.io/docs/plugins/transform-react-jsx/)
+> - [@canner/canner-script](canner-script)
 
 *canner.schema.js*
 ```js
@@ -86,9 +86,6 @@ module.exports = <root>
 
 Canner schema loader is used to parse your `canner.schema.js` to `jsonSchema` and `componentTree`
 
-> More Info
-> - [@canner/canner-schema-loader]()
-
 ```js
 // ...
 rules: [{
@@ -107,7 +104,7 @@ rules: [{
  Canner CMS uses Imgur as the default image storage, so you have to provide a available `IMGUR_CLIENT_ID` to make it works.
 
  > More Info
- > - [Imgur clinet id](https://api.imgur.com/#registerapp)
+ > - [Get clinet id](https://api.imgur.com/#registerapp)
  > - [Use other image storage]()
 
 ```js
@@ -121,12 +118,7 @@ plugins: [
 
 ### Create your CMS
 
-Canner CMS uses `localStorage` as the default data storage.
-
-> More Info
-> - [@canner/react-cms-core]()
-
-
+Canner CMS uses the `localStorage` as the default data storage.
 
 ```js
 import React from 'react';

@@ -119,7 +119,7 @@ React CMS Helpers is a utility library for CMS Component. It contains useful com
 Parents components can simply render their children with this component.
 
 *object component*
-> `refId` are required for array components to choose which index , for correct data and route feature
+> `refId` are required for array components to choose which index , for correct data and routing feature
 
 ```jsx
 import {Item} from '@canner/react-cms-helpers';

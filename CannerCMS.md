@@ -11,6 +11,8 @@
 
 
 ## Stages
+
+
 There are four stages in a Canner CMS workflow. The previous two worked in `canner-schema-loader` which is a `webpack-loader` and the latter two worked at runtime.
 
 - Transformation
@@ -21,6 +23,36 @@ There are four stages in a Canner CMS workflow. The previous two worked in `cann
 ### Stage 1: Transformation
 
 A [canner.schema.js]() that describes the schema of data is written with the `jsx` language, so the first stage of the workflow is transforming `jsx` to a JSON object called [canner schema]().
+
+*canner.schema.js*
+```jsx
+/** @jsx builder */
+import builder from '@canner/canner-script';
+
+module.exports = <root>
+  <object keyName="info" title="Info">
+    <string keyName="name" title="Name" />
+  </object>
+</root>
+```
+
+*canner schema*
+```js
+{
+  info: {
+    type: 'object',
+    title: 'Info',
+    keyName: 'info',
+    items: {
+      name: {
+        type: 'string',
+        title: 'Name',
+        keyName: 'name'
+      }
+    }
+  }
+}
+```
 
 ### Stage 2: Compiliation
 

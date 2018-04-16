@@ -1,17 +1,48 @@
-## Installation
+## TOC
 
+- [Add `canner-schema-loader` in webpack](#add-canner-schema-loader-in-webpack)
+- [Add `IMGUR_CLIENT_ID` in webpack](#add-imgurclientid-in-webpack)
+- [Create `canne.schema.js`](#create-canneschemajs)
+- [Create your CMS](#create-your-cms)
+
+## Add `canner-schema-loader` in webpack
+
+Canner schema loader is used to parse your `canner.schema.js` to `jsonSchema` and `componentTree`
+
+```js
+// ...
+rules: [{
+  test: /canner\.schema\.js$/,
+  use: [
+    {loader: '@canner/canner-schema-loader'},
+    {loader: 'babel-loader'}
+  ],
+}]
+// ...
 ```
-npm install --save @canner/react-cms-core @canner/react-cms-layouts @canner/react-cms-helpers @canner/canner-script
-npm install --save-dev @canner/canner-schema-loader
+> In here, we use babel-loader to transform the jsx.
+
+## Add `IMGUR_CLIENT_ID` in webpack
+
+ Canner CMS uses Imgur as the default image storage, so you have to provide a available `IMGUR_CLIENT_ID` to make it works.
+
+ > More Info
+ > - [Get clinet id](https://api.imgur.com/#registerapp)
+ > - [Use other image storage]()
+
+```js
+plugins: [
+  new webpack.DefinePlugin({
+    IMGUR_CLIENT_ID: JSON.stringify(process.env.IMGUR_CLIENT_ID)
+  })
+]
 ```
+
 
 ## Create `canne.schema.js`
 
-We use `@canner/canner-script` as the builder of `jsx`.
-
 > More Info
-> - [transform jsx](https://babeljs.io/docs/plugins/transform-react-jsx/)
-> - [@canner/canner-script](canner-script)
+> - [Writing a Schema](writing-a-schema)
 
 *canner.schema.js*
 ```js
@@ -82,43 +113,7 @@ module.exports = <root>
 </root>
 ```
 
-### Add `canner-schema-loader` in webpack
-
-Canner schema loader is used to parse your `canner.schema.js` to `jsonSchema` and `componentTree`
-
-```js
-// ...
-rules: [{
-  test: /canner\.schema\.js$/,
-  use: [
-    {loader: '@canner/canner-schema-loader'},
-    {loader: 'babel-loader'}
-  ],
-}]
-// ...
-```
-> In here, we use babel-loader to transform the jsx.
-
-### Add `IMGUR_CLIENT_ID` in webpack
-
- Canner CMS uses Imgur as the default image storage, so you have to provide a available `IMGUR_CLIENT_ID` to make it works.
-
- > More Info
- > - [Get clinet id](https://api.imgur.com/#registerapp)
- > - [Use other image storage]()
-
-```js
-plugins: [
-  new webpack.DefinePlugin({
-    IMGUR_CLIENT_ID: JSON.stringify(process.env.IMGUR_CLIENT_ID)
-  })
-]
-```
-
-
-### Create your CMS
-
-Canner CMS uses the `localStorage` as the default data storage.
+## Create your CMS
 
 ```js
 import React from 'react';

@@ -1,11 +1,10 @@
 - Guides 
-  - [Quick Start](quick-start.md)
-  - [Write Schema](canner-script.md)
   - [Basic setup](basic-setup.md)
-  - [Write Endpoint](write-endpoint.md)
-  - [Write ImageServiceConfigs](write-imageserviceconfigs.md)    
-  - [Customize Component](customized-component.md)
-  - [Customize Layout](customized-layout.md)
+  - [Writing a Schema](writing-a-schema.md)
+  - [Writing Endpoints](writing-endpoints.md)
+  - [Writing ImageServiceConfigs](writing-imageserviceconfigs.md)    
+  - [Customized Component](customized-component.md)
+  - [Customized Layout](customized-layout.md)
 - Concepts
   - [Canner CMS](canner-cms.md)
   - [Canner Schema Loader](canner-schema-loader.md)

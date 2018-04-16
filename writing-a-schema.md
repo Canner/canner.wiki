@@ -1,3 +1,10 @@
+## TOC
+
+- [Introduction](#introduction)
+- [From Data to Schema](#from-data-to-schema)
+- [Modules](#modules)
+- [Reference](#reference)
+
 ## Introduction
 
 A `schema.js` is a `jsx` file that describess the schema of the CMS data.
@@ -73,3 +80,6 @@ export default <root>
 
 </root>
 ```
+
+## Reference
+- [All tags](canner-script.md)

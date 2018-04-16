@@ -118,13 +118,17 @@ module.exports = <root>
 ```js
 import React from 'react';
 import ReactDOM from 'react-dom';
+import {BrowserRouter as Router, Route} from 'react-router-dom';
 import CMS from '@canner/react-cms-core';
-import layouts from '@canner/react-cms-layouts';
 import schema from 'path/to/canner.schema.js';
 
 //render it 
-ReactDOM.render(<CMS
-  layouts={layouts}
-  schema={schema}
-/>, document.querySelector('#root'));
+ReactDOM.render(<Router>
+  <Route render={({history}) => (
+    <CMS
+      history={history}
+      schema={schema}
+    />
+  )} />
+</Router>, document.querySelector('#root'));
 ```

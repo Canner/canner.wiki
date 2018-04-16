@@ -39,7 +39,7 @@ can be represented by `@canner/canner-script`:
 </object>
 ```
 
-Of course, all schema have to wrapped in \<root>
+Of course, all schema have to be wrapped in \<root>
 
 ```jsx
 /** @jsx builder */

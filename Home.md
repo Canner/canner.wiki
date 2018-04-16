@@ -3,7 +3,7 @@
   - [Basic setup](basic-setup.md)
   - [Writing a Schema](writing-a-schema.md)
   - [Writing Endpoints](writing-endpoints.md)
-  - [Writing ImageServiceConfigs](writing-imageserviceconfigs.md)    
+  - [Writing ImageServiceConfigs](writing-imageserviceconfigs.md)
   - [Customized Component](customized-component.md)
   - [Customized Layout](customized-layout.md)
 - Concepts

@@ -1,4 +1,5 @@
-- Guides 
+- Guides
+  - [Installtion](installation.md)
   - [Basic setup](basic-setup.md)
   - [Writing a Schema](writing-a-schema.md)
   - [Writing Endpoints](writing-endpoints.md)

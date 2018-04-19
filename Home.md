@@ -1,8 +1,8 @@
 - Guides
-  - [Installtion](installation)
+  - [Installation](installation)
   - [Basic setup](basic-setup)
-  - [Writing a Schema](writing-a-schema)
-  - [Writing Endpoints](writing-endpoints)
+  - [Writing a schema](writing-a-schema)
+  - [Writing endpoints](writing-endpoints)
   - [Writing ImageServiceConfigs](writing-imageserviceconfigs)
   - [Customized Component](customized-component)
   - [Customized Layout](customized-layout)

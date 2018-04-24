@@ -119,7 +119,7 @@ module.exports = <root>
 import React from 'react';
 import ReactDOM from 'react-dom';
 import {BrowserRouter as Router, Route} from 'react-router-dom';
-import CMS from '@canner/react-cms-core';
+import {CMS} from '@canner/react-cms-core';
 import schema from 'path/to/canner.schema.js';
 
 //render it 

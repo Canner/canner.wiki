@@ -1,5 +1,4 @@
 - Guides
-  - [Installation](installation)
   - [Basic setup](basic-setup)
   - [Writing a schema](writing-a-schema)
   - [Writing endpoints](writing-endpoints)

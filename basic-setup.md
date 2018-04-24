@@ -1,19 +1,28 @@
 ## TOC
-
+- [Installation](#installation)
 - [Add `canner-schema-loader` in webpack](#add-canner-schema-loader-in-webpack)
 - [Add `IMGUR_CLIENT_ID` in webpack](#add-imgurclientid-in-webpack)
 - [Create `canner.schema.js`](#create-cannerschemajs)
 - [Create your CMS](#create-your-cms)
 
+## Installation
+
+### npm
+
+```sh
+$ npm install --save @canner/react-cms-core @canner/react-cms-layouts @canner/react-cms-helpers @canner/canner-script
+$ npm install --save-dev @canner/canner-schema-loader
+```
+
+### yarn
+
+```sh
+$ yarn add @canner/react-cms-core @canner/react-cms-layouts @canner/react-cms-helpers @canner/canner-script
+$ yarn add -D @canner/canner-schema-loader
+```
+
+
 ## Add `canner-schema-loader` in webpack
-
-Install `canner-schema-loader`
-
-```
-npm i --save-dev @canner/canner-schema-loader @canner/canner-script
-or
-yarn add -D @canenr/canner-schema-loader @canner/canner-script
-```
 
 Canner schema loader is used to parse your `canner.schema.js` to `cannerSchema` and `componentTree`
 

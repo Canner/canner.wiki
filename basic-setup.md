@@ -10,9 +10,9 @@
 Install `canner-schema-loader`
 
 ```
-npm i --save-dev @canner/canner-schema-loader
+npm i --save-dev @canner/canner-schema-loader @canner/canner-script
 or
-yarn add -D @canenr/canner-schema-loader
+yarn add -D @canenr/canner-schema-loader @canner/canner-script
 ```
 
 Canner schema loader is used to parse your `canner.schema.js` to `jsonSchema` and `componentTree`

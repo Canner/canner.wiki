@@ -7,6 +7,14 @@
 
 ## Add `canner-schema-loader` in webpack
 
+Install `canner-schema-loader`
+
+```
+npm i --save-dev @canner/canner-schema-loader
+or
+yarn add -D @canenr/canner-schema-loader
+```
+
 Canner schema loader is used to parse your `canner.schema.js` to `jsonSchema` and `componentTree`
 
 ```js

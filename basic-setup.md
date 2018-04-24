@@ -2,7 +2,7 @@
 
 - [Add `canner-schema-loader` in webpack](#add-canner-schema-loader-in-webpack)
 - [Add `IMGUR_CLIENT_ID` in webpack](#add-imgurclientid-in-webpack)
-- [Create `canne.schema.js`](#create-canneschemajs)
+- [Create `canner.schema.js`](#create-cannerschemajs)
 - [Create your CMS](#create-your-cms)
 
 ## Add `canner-schema-loader` in webpack
@@ -39,7 +39,7 @@ plugins: [
 ```
 
 
-## Create `canne.schema.js`
+## Create `canner.schema.js`
 
 > More Info
 > - [Writing a Schema](writing-a-schema)

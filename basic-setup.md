@@ -15,7 +15,7 @@ or
 yarn add -D @canenr/canner-schema-loader @canner/canner-script
 ```
 
-Canner schema loader is used to parse your `canner.schema.js` to `jsonSchema` and `componentTree`
+Canner schema loader is used to parse your `canner.schema.js` to `cannerSchema` and `componentTree`
 
 ```js
 // ...
@@ -96,7 +96,7 @@ module.exports = <root>
     <object keyName="contactInfo" title="ContactInfo">
       {
         contactInfo.map(info => {
-          <array ui="popup" keyName={info.key} uiParams={{
+          <array ui="table" keyName={info.key} uiParams={{
             columns: [{
               title: 'Type',
               dataIndex: 'type'
@@ -132,7 +132,7 @@ import schema from 'path/to/canner.schema.js';
 
 //render it 
 ReactDOM.render(<Router>
-  <Route render={({history}) => (
+  <Route path="/info" render={({history}) => (
     <CMS
       history={history}
       schema={schema}

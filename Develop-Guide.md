@@ -1,5 +1,5 @@
 
-These pages are all about how to develop CannerCMS. If you just want to use CannerCMS checkout out the [documents](https://www.cannercms.com/docs/start-quick-intro.html) please.
+> These pages are all about how to develop CannerCMS. If you just want to use CannerCMS checkout out the [documents](https://www.cannercms.com/docs/start-quick-intro.html) please.
 
 
 - [Overview](overview)

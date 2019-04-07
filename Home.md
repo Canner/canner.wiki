@@ -1,11 +1,5 @@
-- Guides
-  - [Basic setup](basic-setup)
-  - [Writing a schema](writing-a-schema)
-  - [Writing endpoints](writing-endpoints)
-  - [Writing ImageServiceConfigs](writing-imageserviceconfigs)
-  - [Customized Component](customized-component)
-  - [Customized Layout](customized-layout)
-- Concepts
+- Develop guide
+  - [Overview](overview)
   - [Canner CMS](canner-cms)
   - [Canner Schema Loader](canner-schema-loader)
   - [Canner Script](canner-script)

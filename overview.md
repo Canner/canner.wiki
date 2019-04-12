@@ -3,7 +3,7 @@ Canner is a React component which is used to build the [CMS](https://en.wikipedi
 The structure of the Canner packages is below, the right side is the process of a schema passing to the Canner component, it's compiled to the runnable es5 code by `babel-loader` and `canner-schema-loader` in the build time and transformed to JSON by `canner-script` in the runtime. Inside the Canner component, JSON schema is transformed to the component tree by `canner-compiler` which is the left side shows.
 ![Figure1](https://i.imgur.com/432PWlP.png)
 
-Now, let's take a example to see what does the schema changes.
+***Now, let's take a example to see what does the schema changes.***
 
 ## schema
 A schema is a JSX file whose pragma is [canner-script](https://github.com/Canner/canner/tree/canary/packages/canner-script). 

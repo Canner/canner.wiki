@@ -1,1 +1,1 @@
-Welcome to the canner wiki!
+[Develop guide](Develop-Guide)

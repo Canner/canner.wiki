@@ -1,6 +1,5 @@
 ## TOC
 
-- [TOC](#toc)
 - [Introduction](#introduction)
 - [Provider](#provider)
   - [App](#app)

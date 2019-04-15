@@ -1,4 +1,4 @@
-## Develop guide
+## Concepts
 
 - [Overview](overview)
 - [Canner CMS](canner-cms)

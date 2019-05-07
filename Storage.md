@@ -1,4 +1,4 @@
-Canner supports several [Storages] implementation (https://github.com/Canner/canner/tree/canary/packages/canner-storage/src) for users to upload their files or images to the their storage.
+Canner supports several [Storages implementation](https://github.com/Canner/canner/tree/canary/packages/canner-storage/src) for users to upload their files or images to the their storage.
 
 ## Interface
 The interface of a storage is quite simple:

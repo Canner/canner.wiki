@@ -26,5 +26,5 @@ const fileStorage = new FirebaseStorage(...);
   // ...ignore
 </root>
 ```
-Every component in Canner gets the storages from `this.props`, so it can easy upload the file no matter where the user what to upload to, just call `imageStorage.upload(...)` or `fileStorage.upload(...)`, see the [check out](https://github.com/Canner/antd-canner-components/blob/canary/packages/antd-object-image/src/index.js#L113-L115) of image component.
+Every component in Canner gets the storages from `this.props`, so it can easy upload the file no matter where the user what to upload to, just call `imageStorage.upload(...)` or `fileStorage.upload(...)`, check out the [source] (https://github.com/Canner/antd-canner-components/blob/canary/packages/antd-object-image/src/index.js#L113-L115) of image component.
 

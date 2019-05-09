@@ -5,3 +5,4 @@
 - [Canner Schema Loader](canner-schema-loader)
 - [Canner Script](canner-script)
 - [Canner Compiler](canner-compiler)
+- [Storage](storage)

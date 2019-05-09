@@ -1,5 +1,3 @@
-## Canner Compiler
-
 Canner Compiler compiles the data schema to a component tree that contains the Layout UI.
 
 There are two parts of Canner Compiler: `Parser` and `Traverser`.

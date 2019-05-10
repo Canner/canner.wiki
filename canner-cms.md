@@ -1,7 +1,6 @@
-In this page, it explain some internal concepts of Canner. You can find the corresponding files in the source code.
+In this page, it explains some internal concepts of Canner. You can find the corresponding files in the source code. 
 
 # TOC
-- [Introduction](#introduction)
 - Components
   - [Router](#router)
   - [Form](#form)
@@ -14,7 +13,7 @@ In this page, it explain some internal concepts of Canner. You can find the corr
 
 # Actions
 
-Each change of data in Canner such as `create`, `update`, `delete` becomes an action which is used to mutate and data and generate the GraphQL mutation string.
+Every change of data in Canner such as `create`, `update`, `delete` becomes an action which is used to mutate and data and generate the GraphQL mutation string.
 
 For example, now we have a data:
 

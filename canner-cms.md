@@ -1,3 +1,5 @@
+In this page, it explain some internal concepts of Canner. You can find the corresponding files in the source code.
+
 # TOC
 - [Introduction](#introduction)
 - Components
